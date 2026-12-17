@@ -1,0 +1,343 @@
+.words {
+  display: inline-grid;
+  vertical-align: bottom;
+  overflow: hidden;
+  padding: 0 0.07em 0.09em;
+  margin: 0 -0.07em -0.09em 0;
+  text-align: left;
+}
+.words span {
+  grid-area: 1/1;
+  animation: phrase 10.5s linear infinite;
+}
+.words span:nth-child(2) {
+  animation-delay: -7s;
+}
+.words span:nth-child(3) {
+  animation-delay: -3.5s;
+}
+@keyframes phrase {
+  0%,
+  30% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  33.333%,
+  96.66% {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+  96.667% {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.film {
+  --duration: 55s;
+  --gap: 20px;
+  padding: 8px 0 12px;
+  overflow: clip;
+}
+.film > div {
+  min-width: 100%;
+  animation-delay: -1.8s;
+}
+.film.row1 {
+  --duration: 70s;
+}
+.row1 > div {
+  animation-delay: -2s;
+}
+.film a {
+  width: clamp(268px, 29vw, 450px);
+  flex: none;
+}
+.film:hover > div,
+.technologies:hover > div {
+  animation-play-state: paused;
+}
+.orbit {
+  --outer-speed: 28s;
+  --inner-speed: 18s;
+  --outer-radius: 41%;
+  --inner-radius: 25%;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1;
+  position: relative;
+  margin: auto;
+  container-type: inline-size;
+}
+.hub,
+.planet,
+.track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.hub,
+.planet {
+  display: grid;
+  place-items: center;
+  background: white;
+  border: 1px solid #d8e2f2;
+  box-shadow: 0 3px 9px #12295013;
+}
+.hub {
+  width: 21%;
+}
+.hub img {
+  width: 62%;
+}
+.outer {
+  --speed: var(--outer-speed);
+  --radius: var(--outer-radius);
+}
+.inner {
+  --speed: var(--inner-speed);
+  --radius: var(--inner-radius);
+}
+.track {
+  width: calc(2 * var(--radius));
+  border: 1px dashed #8fa9d6;
+}
+.track,
+.planet {
+  animation: turn var(--speed) linear infinite;
+}
+.inner,
+.outer .planet {
+  animation-direction: reverse;
+}
+.planet {
+  width: 13cqi;
+  cursor: pointer;
+  color: #0c1934;
+}
+.planet :is(svg, img) {
+  width: 61%;
+}
+
+.orbit:is(:hover, :focus-within) :is(.planet, .track) {
+  animation-play-state: paused;
+}
+.planet:is(:hover, :focus) {
+  border-color: var(--link);
+  box-shadow: 0 0 0 3px #1859eb22;
+  z-index: 2;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.graphic {
+  color: #94b4ee;
+  width: 100%;
+  overflow: visible;
+}
+.rider,
+.beam {
+  offset-rotate: 0deg;
+  offset-anchor: 0 0;
+  animation: travel 4s ease-in-out infinite alternate;
+}
+.beam {
+  animation: travel 2.6s linear infinite;
+}
+@keyframes travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+.stack {
+  position: relative;
+  height: 186px;
+  width: min(100%, 340px);
+  margin: 0 auto;
+}
+.slip {
+  position: absolute;
+  inset: 40px 0 0;
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 13px;
+  background: var(--background);
+  box-shadow: 0 8px 22px #15357112;
+  border: 1px solid var(--border);
+  animation: deck 10.5s infinite;
+}
+.slip b svg {
+  color: var(--link);
+}
+.slip i {
+  flex: 1;
+  background: var(--blue);
+  border-radius: 5px 5px 0 0;
+}
+.slip:nth-child(2) i {
+  background: var(--sky);
+}
+.slip:nth-child(3) i {
+  background: #675dde;
+}
+@keyframes deck {
+  0%,
+  27%,
+  100% {
+    transform: none;
+    opacity: 1;
+    z-index: 3;
+  }
+  32% {
+    transform: translateY(-45px);
+    opacity: 0;
+    z-index: 3;
+  }
+  32.1% {
+    transform: translateY(-40px) scale(0.84);
+    opacity: 0;
+    z-index: 1;
+  }
+  34%,
+  60% {
+    transform: translateY(-40px) scale(0.84);
+    opacity: 1;
+    z-index: 1;
+  }
+  66%,
+  93% {
+    transform: translateY(-20px) scale(0.92);
+    z-index: 2;
+  }
+}
+.browser {
+  width: min(90%, 250px);
+  margin: 10px auto;
+  background: var(--background);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  color: var(--link);
+  box-shadow: 0 9px 20px #1859eb12;
+}
+.browser b {
+  padding: 10px 15px;
+  display: block;
+  font-size: 9px;
+  border-bottom: 1px solid var(--border);
+}
+.browser div {
+  height: 120px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.browser svg {
+  width: 54px;
+  height: 54px;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--ice);
+  animation: portrait 7s infinite;
+}
+.browser span {
+  position: absolute;
+  background: var(--link);
+  width: 38%;
+  height: 8px;
+  border-radius: 10px;
+  animation: bio 7s infinite;
+}
+.browser span:last-child {
+  margin-top: 30px;
+  opacity: 0.35;
+}
+@keyframes portrait {
+  0%,
+  43%,
+  100% {
+    transform: translate(-110%, 0);
+  }
+  50%,
+  93% {
+    transform: translate(0, -35%);
+  }
+}
+@keyframes bio {
+  0%,
+  43%,
+  100% {
+    transform: translate(40%, -100%);
+  }
+  50%,
+  93% {
+    transform: translate(0, 270%);
+  }
+}
+[data-away] * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-animated] * {
+    animation-play-state: paused !important;
+    transition: none !important;
+  }
+  .film > div + div,
+  .technologies > div + div {
+    display: none;
+  }
+  .film,
+  .technologies {
+    mask: none;
+    overflow: auto;
+    padding: 10px 4%;
+  }
+  .film > div,
+  .technologies > div {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 16px;
+  }
+  .film a {
+    width: min(100%, 340px);
+  }
+  .film.row1 {
+    display: none;
+  }
+  .words span:not(:first-child) {
+    display: none;
+  }
+}
+
+.techFeature {
+  min-width: 0;
+  text-align: center;
+}
+.orbitName {
+  margin-top: 4px;
+}
+.techList :is(img, svg) {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.dark :is(.technologies, .techList) .mono {
+  filter: brightness(0) invert(1);
+}
+.technologies img {
+  width: 1.55em;
+  height: 1.55em;
+}
